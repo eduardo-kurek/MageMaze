@@ -64,18 +64,17 @@ animations = [{
 [sub_resource type="Resource" id="OrbitDirection"]
 script = ExtResource("6_circle")
 radius = 350.0
-clockwise = false
 correction_gain = 10.0
 reference = "../ArenaCenter"
 
 [sub_resource type="Resource" id="Move"]
 script = ExtResource("5_move")
 direction = SubResource("OrbitDirection")
-speed = 180.0
+speed = 220.0
 
 [sub_resource type="Resource" id="Resource_e57wn"]
 script = ExtResource("7_timer")
-seconds = 5.0
+seconds = 20.0
 metadata/_custom_type_script = "uid://hkiqu4n01nkp"
 
 [sub_resource type="Resource" id="Resource_xw38f"]
@@ -116,7 +115,7 @@ script = ExtResource("10_weapon")
 pattern = SubResource("Resource_omvll")
 direction_source = SubResource("Resource_e078t")
 bullet = SubResource("Resource_n0q82")
-fire_rate = 12.0
+fire_rate = 35.0
 bullet_layer = 1024
 bullet_mask = 5
 metadata/_custom_type_script = "uid://q8ev62d6ycnx"
@@ -137,20 +136,10 @@ script = ExtResource("8_glnp5")
 states = Array[ExtResource("3_state")]([SubResource("Resource_unw8w"), SubResource("Resource_v7snv")])
 metadata/_custom_type_script = "uid://dhrklmobo1t1"
 
-[sub_resource type="Resource" id="Wait"]
-script = ExtResource("7_timer")
-seconds = 60.0
-
-[sub_resource type="Resource" id="ToFire"]
-script = ExtResource("8_single")
-target_state = &"shooting"
-condition = SubResource("Wait")
-
 [sub_resource type="Resource" id="Orbit"]
 script = ExtResource("3_state")
 id = &"orbiting"
 actions = Array[ExtResource("5_x1aha")]([SubResource("Move"), SubResource("Resource_glnp5")])
-transitions = Array[ExtResource("4_transition")]([SubResource("ToFire")])
 
 [node name="Orb" type="CharacterBody2D" unique_id=1921863908]
 collision_layer = 0

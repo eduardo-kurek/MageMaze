@@ -167,7 +167,7 @@ metadata/_custom_type_script = "uid://ctoa6d7cvygfe"
 [node name="HealthComponent" type="Node" parent="." unique_id=715823152 node_paths=PackedStringArray("hurtbox")]
 script = ExtResource("21_2fbl3")
 hurtbox = NodePath("../HurtBox")
-max_health = 50000
+max_health = 15000
 metadata/_custom_type_script = "uid://c4kh1s4uxsg54"
 
 [node name="DeathComponent" type="Node" parent="." unique_id=1861225909 node_paths=PackedStringArray("health", "target")]

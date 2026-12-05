@@ -38,7 +38,7 @@
 
 [sub_resource type="Resource" id="Resource_wy7bt"]
 script = ExtResource("2_8q4fm")
-base_value = 1200
+base_value = 1000
 min_value = 100
 max_value = 10000
 metadata/_custom_type_script = "uid://ci0ew86knu7ip"
@@ -229,7 +229,7 @@ texture = ExtResource("13_8q4fm")
 shape = SubResource("CircleShape2D_wuv6x")
 tint = Color(0.23464996, 0.1885, 0.65, 1)
 damage = 50
-lifetime = 0.6
+lifetime = 0.65
 metadata/_custom_type_script = "uid://b21hi32dggour"
 
 [sub_resource type="Resource" id="Resource_ghoj8"]
@@ -459,9 +459,9 @@ health = NodePath("../HealthComponent")
 [node name="HealthComponent" type="Node" parent="." unique_id=562296611 node_paths=PackedStringArray("hurtbox")]
 script = ExtResource("2_221hk")
 hurtbox = NodePath("../Hurtbox")
-max_health = 1200
-regen_amount = 4
-regen_interval = 0.1
+max_health = 1000
+regen_amount = 7
+regen_interval = 0.2
 metadata/_custom_type_script = "uid://c4kh1s4uxsg54"
 
 [node name="DamageIndicator" type="Node2D" parent="." unique_id=880125885 node_paths=PackedStringArray("health")]
