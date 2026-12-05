@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://cqv8lycu7p7ij" path="res://core/shoot/behaviours/SpreadShot.gd" id="9_dyf2r"]
 [ext_resource type="Script" uid="uid://cmu0vkbsq2hya" path="res://core/shoot/behaviours/RotatingShot.gd" id="10_0qjl1"]
 [ext_resource type="Script" uid="uid://ch3munoyympvj" path="res://core/state/State.gd" id="11_p08e1"]
-[ext_resource type="Script" uid="uid://ehhslnrkele0" path="res://core/state/StateTransition.gd" id="12_io20w"]
+[ext_resource type="Script" uid="uid://c8qd4m5yr7n2a" path="res://core/state/SingleStateTransition.gd" id="12_io20w"]
 
 [sub_resource type="Resource" id="Resource_bmhca"]
 script = ExtResource("2_t25wh")

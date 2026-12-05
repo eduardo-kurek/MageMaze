@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://dblof0es740ca" path="res://core/state/StateAction.gd" id="3_ekdpc"]
 [ext_resource type="Script" uid="uid://chnuwt386w1pu" path="res://core/direction/RandomDirection.gd" id="4_mpadl"]
 [ext_resource type="Script" uid="uid://ds5aggrivb5eg" path="res://core/actions/MoveAction.gd" id="5_3oalx"]
-[ext_resource type="Script" uid="uid://ehhslnrkele0" path="res://core/state/StateTransition.gd" id="6_s8wvn"]
+[ext_resource type="Script" uid="uid://c8qd4m5yr7n2a" path="res://core/state/SingleStateTransition.gd" id="6_s8wvn"]
 [ext_resource type="Script" uid="uid://bdqsw6i6f4jwx" path="res://core/conditions/ProximityCondition.gd" id="7_6wh70"]
 [ext_resource type="Script" uid="uid://cyp41n3h0mns2" path="res://core/distance/GroupDistance.gd" id="8_ut2wv"]
 [ext_resource type="Script" uid="uid://gwsx8auabiqr" path="res://core/direction/GroupDirection.gd" id="9_5vyxq"]

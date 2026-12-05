@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://ch3munoyympvj" path="res://core/state/State.gd" id="4_5jnem"]
 [ext_resource type="Script" uid="uid://q8ev62d6ycnx" path="res://core/shoot/Weapon.gd" id="4_weapon"]
 [ext_resource type="Script" uid="uid://chnuwt386w1pu" path="res://core/direction/RandomDirection.gd" id="5_854lg"]
-[ext_resource type="Script" uid="uid://ehhslnrkele0" path="res://core/state/StateTransition.gd" id="6_3sxs5"]
+[ext_resource type="Script" uid="uid://c8qd4m5yr7n2a" path="res://core/state/SingleStateTransition.gd" id="6_3sxs5"]
 [ext_resource type="Script" uid="uid://bdqsw6i6f4jwx" path="res://core/conditions/ProximityCondition.gd" id="6_rsitr"]
 [ext_resource type="Script" uid="uid://cyp41n3h0mns2" path="res://core/distance/GroupDistance.gd" id="7_6ut85"]
 [ext_resource type="Script" uid="uid://dblof0es740ca" path="res://core/state/StateAction.gd" id="8_state_action"]

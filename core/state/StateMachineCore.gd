@@ -31,8 +31,10 @@ func update(delta: float) -> void:
 	_ctx.time_in_state += delta
 
 	for transition in _current.transitions:
+		if transition == null or transition.condition == null:
+			continue
 		if transition.condition.evaluate(_ctx):
-			_change_state(transition.target_state)
+			_change_state(transition.resolve_state())
 			break
 
 	_current.update_physics(_ctx)
@@ -58,10 +60,10 @@ func _build_dictionary() -> void:
 func _validate() -> void:
 	for state in _states:
 		for transition in state.transitions:
-			if transition == null or transition.condition == null:
-				push_error("Estado '%s' contém transição sem condição" % state.id)
-			if not _states_by_id.has(transition.target_state):
-				push_error("Estado '%s' aponta para '%s', que não existe" % [state.id, transition.target_state])
+			if transition == null:
+				push_error("Estado '%s' contém transição nula" % state.id)
+				continue
+			transition.validate(_states_by_id, state.id)
 
 func _change_state(id: StringName) -> bool:
 	if not _states_by_id.has(id):
