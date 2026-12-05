@@ -1,8 +1,23 @@
 [gd_scene format=3 uid="uid://cfawuxwrqqf6o"]
 
 [ext_resource type="Script" uid="uid://mul5mvfsu434" path="res://core/shoot/BulletPreview.gd" id="1_ddh3g"]
-[ext_resource type="Resource" uid="uid://ckejawp1rhuju" path="res://entities/enemies/boss/phases/bullet.tres" id="2_g6rpd"]
+[ext_resource type="Script" uid="uid://b21hi32dggour" path="res://core/shoot/BulletDef.gd" id="2_lgjbd"]
+[ext_resource type="Texture2D" uid="uid://dxd7rlgec31w5" path="res://core/shoot/sprites/laser.png" id="3_y6vbg"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_udtoo"]
+a = Vector2(-6, 0)
+b = Vector2(6, 0)
+
+[sub_resource type="Resource" id="Resource_4ydli"]
+script = ExtResource("2_lgjbd")
+texture = ExtResource("3_y6vbg")
+shape = SubResource("SegmentShape2D_udtoo")
+tint = Color(0.020938585, 0, 0.41627526, 1)
+speed = 250.0
+damage = 150
+lifetime = 1.0
+metadata/_custom_type_script = "uid://b21hi32dggour"
 
 [node name="BulletPreview" type="Node2D" unique_id=832667533]
 script = ExtResource("1_ddh3g")
-bullet_def = ExtResource("2_g6rpd")
+bullet_def = SubResource("Resource_4ydli")

@@ -1,0 +1,168 @@
+[gd_resource type="Resource" script_class="State" format=3 uid="uid://b37lyq88yopqo"]
+
+[ext_resource type="Script" uid="uid://dblof0es740ca" path="res://core/state/StateAction.gd" id="1_5hyqp"]
+[ext_resource type="Script" uid="uid://ch3munoyympvj" path="res://core/state/State.gd" id="2_mpc30"]
+[ext_resource type="Script" uid="uid://dhrklmobo1t1" path="res://core/actions/StateMachineAction.gd" id="2_wdheu"]
+[ext_resource type="Script" uid="uid://ehhslnrkele0" path="res://core/state/StateTransition.gd" id="3_wdheu"]
+[ext_resource type="Script" uid="uid://bumn35b0lw6ey" path="res://core/actions/DashAction.gd" id="4_cudxl"]
+[ext_resource type="Script" uid="uid://gwsx8auabiqr" path="res://core/direction/GroupDirection.gd" id="4_fsch5"]
+[ext_resource type="Script" uid="uid://hkiqu4n01nkp" path="res://core/conditions/TimerCondition.gd" id="5_114og"]
+[ext_resource type="Script" uid="uid://bv11fre7nwmac" path="res://core/actions/WeaponAction.gd" id="5_f4ua8"]
+[ext_resource type="Script" uid="uid://q8ev62d6ycnx" path="res://core/shoot/Weapon.gd" id="6_114og"]
+[ext_resource type="Script" uid="uid://b21hi32dggour" path="res://core/shoot/BulletDef.gd" id="7_cudxl"]
+[ext_resource type="Texture2D" uid="uid://csfbs54ebaaax" path="res://core/shoot/sprites/convex_2.png" id="8_fsch5"]
+[ext_resource type="Script" uid="uid://3f7wathpgtw3" path="res://core/direction/FixedDirection.gd" id="9_g5iw2"]
+[ext_resource type="Script" uid="uid://cqv8lycu7p7ij" path="res://core/shoot/behaviours/SpreadShot.gd" id="10_nmc2l"]
+
+[sub_resource type="Resource" id="Resource_cudxl"]
+script = ExtResource("4_fsch5")
+group = &"player"
+metadata/_custom_type_script = "uid://gwsx8auabiqr"
+
+[sub_resource type="Resource" id="Resource_pbbjv"]
+script = ExtResource("4_cudxl")
+direction = SubResource("Resource_cudxl")
+speed = 300.0
+duration = 0.7
+metadata/_custom_type_script = "uid://bumn35b0lw6ey"
+
+[sub_resource type="Resource" id="Resource_d5ytu"]
+script = ExtResource("5_114og")
+seconds = 0.25
+metadata/_custom_type_script = "uid://hkiqu4n01nkp"
+
+[sub_resource type="Resource" id="Resource_btgsu"]
+script = ExtResource("3_wdheu")
+condition = SubResource("Resource_d5ytu")
+target_state = &"waiting"
+metadata/_custom_type_script = "uid://ehhslnrkele0"
+
+[sub_resource type="Resource" id="Resource_baj3h"]
+script = ExtResource("2_mpc30")
+id = &"dashing"
+actions = Array[ExtResource("1_5hyqp")]([SubResource("Resource_pbbjv")])
+transitions = Array[ExtResource("3_wdheu")]([SubResource("Resource_btgsu")])
+metadata/_custom_type_script = "uid://ch3munoyympvj"
+
+[sub_resource type="Resource" id="Resource_nmc2l"]
+script = ExtResource("5_114og")
+seconds = 0.25
+metadata/_custom_type_script = "uid://hkiqu4n01nkp"
+
+[sub_resource type="Resource" id="Resource_g5iw2"]
+script = ExtResource("3_wdheu")
+condition = SubResource("Resource_nmc2l")
+target_state = &"dashing"
+metadata/_custom_type_script = "uid://ehhslnrkele0"
+
+[sub_resource type="Resource" id="Resource_fsch5"]
+script = ExtResource("2_mpc30")
+id = &"waiting"
+transitions = Array[ExtResource("3_wdheu")]([SubResource("Resource_g5iw2")])
+metadata/_custom_type_script = "uid://ch3munoyympvj"
+
+[sub_resource type="Resource" id="Resource_114og"]
+script = ExtResource("2_wdheu")
+states = Array[ExtResource("2_mpc30")]([SubResource("Resource_baj3h"), SubResource("Resource_fsch5")])
+metadata/_custom_type_script = "uid://dhrklmobo1t1"
+
+[sub_resource type="Resource" id="Resource_hfrug"]
+script = ExtResource("5_114og")
+seconds = 2.0
+metadata/_custom_type_script = "uid://hkiqu4n01nkp"
+
+[sub_resource type="Resource" id="Resource_f2o7k"]
+script = ExtResource("3_wdheu")
+condition = SubResource("Resource_hfrug")
+target_state = &"shooting"
+metadata/_custom_type_script = "uid://ehhslnrkele0"
+
+[sub_resource type="Resource" id="Resource_mpc30"]
+script = ExtResource("2_mpc30")
+id = &"chasing"
+actions = Array[ExtResource("1_5hyqp")]([SubResource("Resource_114og")])
+transitions = Array[ExtResource("3_wdheu")]([SubResource("Resource_f2o7k")])
+metadata/_custom_type_script = "uid://ch3munoyympvj"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8oy6d"]
+radius = 3.0
+
+[sub_resource type="Resource" id="Resource_66yg6"]
+script = ExtResource("7_cudxl")
+texture = ExtResource("8_fsch5")
+shape = SubResource("CircleShape2D_8oy6d")
+tint = Color(0.38851365, 0.0019061703, 0.7186825, 1)
+speed = 250.0
+damage = 220
+lifetime = 2.0
+metadata/_custom_type_script = "uid://b21hi32dggour"
+
+[sub_resource type="Resource" id="Resource_jww5o"]
+script = ExtResource("9_g5iw2")
+metadata/_custom_type_script = "uid://3f7wathpgtw3"
+
+[sub_resource type="Resource" id="Resource_1m7g5"]
+script = ExtResource("10_nmc2l")
+angle_degrees = 360.0
+count = 30
+distribution = 1
+metadata/_custom_type_script = "uid://cqv8lycu7p7ij"
+
+[sub_resource type="Resource" id="Resource_wdheu"]
+script = ExtResource("6_114og")
+pattern = SubResource("Resource_1m7g5")
+direction_source = SubResource("Resource_jww5o")
+bullet = SubResource("Resource_66yg6")
+bullet_layer = 1024
+bullet_mask = 5
+metadata/_custom_type_script = "uid://q8ev62d6ycnx"
+
+[sub_resource type="Resource" id="Resource_pq7yd"]
+script = ExtResource("5_f4ua8")
+weapons = Array[ExtResource("6_114og")]([SubResource("Resource_wdheu")])
+metadata/_custom_type_script = "uid://bv11fre7nwmac"
+
+[sub_resource type="Resource" id="Resource_eam3y"]
+script = ExtResource("5_114og")
+seconds = 2.0
+metadata/_custom_type_script = "uid://hkiqu4n01nkp"
+
+[sub_resource type="Resource" id="Resource_ihn4p"]
+script = ExtResource("3_wdheu")
+condition = SubResource("Resource_eam3y")
+target_state = &"waiting"
+metadata/_custom_type_script = "uid://ehhslnrkele0"
+
+[sub_resource type="Resource" id="Resource_2c4pd"]
+script = ExtResource("2_mpc30")
+id = &"shooting"
+actions = Array[ExtResource("1_5hyqp")]([SubResource("Resource_pq7yd")])
+transitions = Array[ExtResource("3_wdheu")]([SubResource("Resource_ihn4p")])
+metadata/_custom_type_script = "uid://ch3munoyympvj"
+
+[sub_resource type="Resource" id="Resource_slosu"]
+script = ExtResource("5_114og")
+metadata/_custom_type_script = "uid://hkiqu4n01nkp"
+
+[sub_resource type="Resource" id="Resource_mmok2"]
+script = ExtResource("3_wdheu")
+condition = SubResource("Resource_slosu")
+target_state = &"chasing"
+metadata/_custom_type_script = "uid://ehhslnrkele0"
+
+[sub_resource type="Resource" id="Resource_pw8nv"]
+script = ExtResource("2_mpc30")
+id = &"waiting"
+transitions = Array[ExtResource("3_wdheu")]([SubResource("Resource_mmok2")])
+metadata/_custom_type_script = "uid://ch3munoyympvj"
+
+[sub_resource type="Resource" id="Resource_5hyqp"]
+script = ExtResource("2_wdheu")
+states = Array[ExtResource("2_mpc30")]([SubResource("Resource_mpc30"), SubResource("Resource_2c4pd"), SubResource("Resource_pw8nv")])
+metadata/_custom_type_script = "uid://dhrklmobo1t1"
+
+[resource]
+script = ExtResource("2_mpc30")
+id = &"fury"
+actions = Array[ExtResource("1_5hyqp")]([SubResource("Resource_5hyqp")])
+metadata/_custom_type_script = "uid://ch3munoyympvj"

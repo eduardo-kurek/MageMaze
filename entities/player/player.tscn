@@ -228,7 +228,7 @@ texture = ExtResource("13_8q4fm")
 shape = SubResource("CircleShape2D_wuv6x")
 tint = Color(0.23464996, 0.1885, 0.65, 1)
 damage = 50
-lifetime = 0.5
+lifetime = 0.6
 metadata/_custom_type_script = "uid://b21hi32dggour"
 
 [sub_resource type="Resource" id="Resource_ghoj8"]
