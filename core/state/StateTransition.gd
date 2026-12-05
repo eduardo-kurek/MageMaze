@@ -3,7 +3,7 @@ extends Resource
 
 @export var condition: StateCondition
 
-func resolve_state() -> StringName:
+func resolve_state(_ctx: StateContext = null) -> StringName:
 	push_error("StateTransition.resolve_state() não implementado")
 	return &""
 

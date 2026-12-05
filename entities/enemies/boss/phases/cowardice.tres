@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="State" format=3 uid="uid://dob54itjamhpa"]
 
 [ext_resource type="Script" uid="uid://dblof0es740ca" path="res://core/state/StateAction.gd" id="1_23w3e"]
-[ext_resource type="Script" uid="uid://cehj7fuxi3aap" path="res://core/direction/CircleDirection.gd" id="2_t25wh"]
+[ext_resource type="Script" uid="uid://chnuwt386w1pu" path="res://core/direction/RandomDirection.gd" id="2_t25wh"]
 [ext_resource type="Script" uid="uid://ds5aggrivb5eg" path="res://core/actions/MoveAction.gd" id="3_cwdvy"]
 [ext_resource type="Script" uid="uid://bv11fre7nwmac" path="res://core/actions/WeaponAction.gd" id="4_4bkjc"]
 [ext_resource type="Script" uid="uid://q8ev62d6ycnx" path="res://core/shoot/Weapon.gd" id="5_phy6y"]
@@ -18,8 +18,8 @@
 
 [sub_resource type="Resource" id="Resource_bmhca"]
 script = ExtResource("2_t25wh")
-radius = 5.0
-metadata/_custom_type_script = "uid://cehj7fuxi3aap"
+idle_chance = 0.25
+metadata/_custom_type_script = "uid://chnuwt386w1pu"
 
 [sub_resource type="Resource" id="Resource_s276x"]
 resource_local_to_scene = true

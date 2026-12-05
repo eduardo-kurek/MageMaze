@@ -25,7 +25,7 @@ texture = ExtResource("5_n055s")
 shape = SubResource("SegmentShape2D_xl2yj")
 tint = Color(0.109963395, 0.13144791, 1.2032688e-08, 1)
 speed = 250.0
-damage = 150
+damage = 75
 lifetime = 1.5
 metadata/_custom_type_script = "uid://b21hi32dggour"
 

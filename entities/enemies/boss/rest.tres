@@ -5,6 +5,11 @@
 [ext_resource type="Script" uid="uid://ehhslnrkele0" path="res://core/state/StateTransition.gd" id="3_e8s6i"]
 [ext_resource type="Script" uid="uid://hkiqu4n01nkp" path="res://core/conditions/TimerCondition.gd" id="4_e8s6i"]
 [ext_resource type="Script" uid="uid://ccy0002v3fi" path="res://core/transitions/RandomStateTransition.gd" id="5_0cguk"]
+[ext_resource type="Script" uid="uid://cy1nc23608oxc" path="res://core/actions/HealthInvincibilityAction.gd" id="6_healthinv"]
+
+[sub_resource type="Resource" id="Resource_healthinv"]
+script = ExtResource("6_healthinv")
+invincible = true
 
 [sub_resource type="Resource" id="Resource_gd7pf"]
 script = ExtResource("4_e8s6i")
@@ -14,11 +19,13 @@ metadata/_custom_type_script = "uid://hkiqu4n01nkp"
 [sub_resource type="Resource" id="Resource_br1xi"]
 script = ExtResource("5_0cguk")
 target_states = Array[StringName]([&"cowardice", &"crumple", &"fury", &"slash", &"strike"])
+avoid_last_state = true
 condition = SubResource("Resource_gd7pf")
 metadata/_custom_type_script = "uid://ccy0002v3fi"
 
 [resource]
 script = ExtResource("2_df8gi")
 id = &"rest"
+actions = Array[ExtResource("1_nnmbk")]([SubResource("Resource_healthinv")])
 transitions = Array[ExtResource("3_e8s6i")]([SubResource("Resource_br1xi")])
 metadata/_custom_type_script = "uid://ch3munoyympvj"

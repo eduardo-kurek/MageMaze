@@ -154,7 +154,7 @@ position = Vector2(3.5, -5)
 shape = SubResource("RectangleShape2D_bd655")
 debug_color = Color(0.875189, 0.32802927, 0.28960088, 0.41960785)
 
-[node name="s" type="Node" parent="." unique_id=1772034799]
+[node name="StateMachine" type="Node" parent="." unique_id=1772034799]
 process_physics_priority = 1
 script = ExtResource("2_1tw6i")
 states = Array[ExtResource("3_y8b5d")]([ExtResource("6_ncffa"), ExtResource("5_bf4i6"), ExtResource("4_obb5p"), ExtResource("7_pu026"), ExtResource("8_ywpxm"), ExtResource("9_42nvh")])

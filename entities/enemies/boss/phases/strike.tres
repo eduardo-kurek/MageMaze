@@ -21,6 +21,7 @@ script = ExtResource("2_ioj3j")
 radius = 350.0
 clockwise = false
 correction_gain = 10.0
+reference = "../ArenaCenter"
 metadata/_custom_type_script = "uid://cehj7fuxi3aap"
 
 [sub_resource type="Resource" id="Resource_g7fvo"]

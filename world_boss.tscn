@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ddlm2ehewsntt" path="res://entities/player/player.tscn" id="3_j4wen"]
 [ext_resource type="PackedScene" uid="uid://b5vq7j7v8gk1i" path="res://misc/Hud.tscn" id="4_s276x"]
 [ext_resource type="PackedScene" uid="uid://cfxsxppsnkb8w" path="res://entities/enemies/boss/boss.tscn" id="4_ubfp7"]
+[ext_resource type="PackedScene" path="res://entities/enemies/boss/orb/orb.tscn" id="5_orb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dwbse"]
 texture = ExtResource("2_ubfp7")
@@ -38,8 +39,20 @@ tile_set = SubResource("TileSet_63xie")
 [node name="Player" parent="." unique_id=1005058334 instance=ExtResource("3_j4wen")]
 position = Vector2(-4, 243)
 
+[node name="ArenaCenter" type="Marker2D" parent="." unique_id=1834762091 groups=["arena_center"]]
+
 [node name="Boss" parent="." unique_id=1130226890 instance=ExtResource("4_ubfp7")]
 
+[node name="Orb1" parent="." instance=ExtResource("5_orb")]
+position = Vector2(350, 0)
+[node name="Orb2" parent="." instance=ExtResource("5_orb")]
+position = Vector2(108, 333)
+[node name="Orb3" parent="." instance=ExtResource("5_orb")]
+position = Vector2(-283, 206)
+[node name="Orb4" parent="." instance=ExtResource("5_orb")]
+position = Vector2(-283, -206)
+[node name="Orb5" parent="." instance=ExtResource("5_orb")]
+position = Vector2(108, -333)
+
 [node name="Hud" parent="." unique_id=1787057401 node_paths=PackedStringArray("player") instance=ExtResource("4_s276x")]
-visible = false
 player = NodePath("../Player")

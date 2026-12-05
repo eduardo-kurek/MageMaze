@@ -34,7 +34,7 @@ func update(delta: float) -> void:
 		if transition == null or transition.condition == null:
 			continue
 		if transition.condition.evaluate(_ctx):
-			_change_state(transition.resolve_state())
+			_change_state(transition.resolve_state(_ctx))
 			break
 
 	_current.update_physics(_ctx)
@@ -77,6 +77,7 @@ func _change_state(id: StringName) -> bool:
 		previous = _current.id
 		_current.exit(_ctx)
 
+	_ctx.last_state_id = previous
 	_current = _states_by_id[id]
 	_ctx.time_in_state = 0.0
 	_current.enter(_ctx)

@@ -11,6 +11,7 @@ signal died
 @export var max_health := 800
 @export var regen_amount := 0
 @export_range(0.1, 60.0, 0.1, "or_greater") var regen_interval := 1.0
+@export var invincible := false
 
 var current_health: int:
 	get: return _current_health
@@ -64,7 +65,7 @@ func _on_area_entered(other: Area2D) -> void:
 		take_damage(other.damage)
 
 func take_damage(amount: int) -> void:
-	if amount <= 0 or _current_health <= 0:
+	if invincible or amount <= 0 or _current_health <= 0:
 		return
 
 	var effective := mini(amount, _current_health)
