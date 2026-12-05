@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" uid="uid://t7ehvns33ccj" path="res://core/shoot/sprites/convex.png" id="12_u6o8h"]
 [ext_resource type="Script" uid="uid://lobcso881687" path="res://core/direction/VelocityDirection.gd" id="13_wppoy"]
 [ext_resource type="Script" uid="uid://c0nrvxs6gbw6m" path="res://core/shoot/behaviours/ParallelShoot.gd" id="14_bm7kn"]
+[ext_resource type="Script" uid="uid://hkiqu4n01nkp" path="res://core/conditions/TimerCondition.gd" id="17_bm7kn"]
+[ext_resource type="Script" uid="uid://c8qd4m5yr7n2a" path="res://core/transitions/SingleStateTransition.gd" id="18_7g5q5"]
 
 [sub_resource type="Resource" id="Resource_fgpxg"]
 script = ExtResource("2_h4l8u")
@@ -132,8 +134,20 @@ script = ExtResource("4_gvyqo")
 weapons = Array[ExtResource("5_b44q1")]([SubResource("Resource_44qdw"), SubResource("Resource_b44q1"), SubResource("Resource_wgq27")])
 metadata/_custom_type_script = "uid://bv11fre7nwmac"
 
+[sub_resource type="Resource" id="Resource_y266s"]
+script = ExtResource("17_bm7kn")
+seconds = 8.0
+metadata/_custom_type_script = "uid://hkiqu4n01nkp"
+
+[sub_resource type="Resource" id="Resource_qm3rd"]
+script = ExtResource("18_7g5q5")
+target_state = &"rest"
+condition = SubResource("Resource_y266s")
+metadata/_custom_type_script = "uid://c8qd4m5yr7n2a"
+
 [resource]
 script = ExtResource("2_cuyko")
 id = &"crumple"
 actions = Array[ExtResource("1_c3wtu")]([SubResource("Resource_woyg1"), SubResource("Resource_h4l8u")])
+transitions = Array[ExtResource("3_h4l8u")]([SubResource("Resource_qm3rd")])
 metadata/_custom_type_script = "uid://ch3munoyympvj"

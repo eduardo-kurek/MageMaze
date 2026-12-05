@@ -143,6 +143,7 @@ metadata/_custom_type_script = "uid://ch3munoyympvj"
 
 [sub_resource type="Resource" id="Resource_slosu"]
 script = ExtResource("5_114og")
+seconds = 0.5
 metadata/_custom_type_script = "uid://hkiqu4n01nkp"
 
 [sub_resource type="Resource" id="Resource_mmok2"]
@@ -162,8 +163,20 @@ script = ExtResource("2_wdheu")
 states = Array[ExtResource("2_mpc30")]([SubResource("Resource_mpc30"), SubResource("Resource_2c4pd"), SubResource("Resource_pw8nv")])
 metadata/_custom_type_script = "uid://dhrklmobo1t1"
 
+[sub_resource type="Resource" id="Resource_qm3rd"]
+script = ExtResource("5_114og")
+seconds = 14.0
+metadata/_custom_type_script = "uid://hkiqu4n01nkp"
+
+[sub_resource type="Resource" id="Resource_dq36s"]
+script = ExtResource("8_g5iw2")
+target_state = &"rest"
+condition = SubResource("Resource_qm3rd")
+metadata/_custom_type_script = "uid://c8qd4m5yr7n2a"
+
 [resource]
 script = ExtResource("2_mpc30")
 id = &"fury"
 actions = Array[ExtResource("1_5hyqp")]([SubResource("Resource_5hyqp")])
+transitions = Array[ExtResource("3_wdheu")]([SubResource("Resource_dq36s")])
 metadata/_custom_type_script = "uid://ch3munoyympvj"

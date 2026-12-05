@@ -12,7 +12,9 @@
 [ext_resource type="Script" uid="uid://cqv8lycu7p7ij" path="res://core/shoot/behaviours/SpreadShot.gd" id="9_dyf2r"]
 [ext_resource type="Script" uid="uid://cmu0vkbsq2hya" path="res://core/shoot/behaviours/RotatingShot.gd" id="10_0qjl1"]
 [ext_resource type="Script" uid="uid://ch3munoyympvj" path="res://core/state/State.gd" id="11_p08e1"]
-[ext_resource type="Script" uid="uid://c8qd4m5yr7n2a" path="res://core/state/SingleStateTransition.gd" id="12_io20w"]
+[ext_resource type="Script" uid="uid://c8qd4m5yr7n2a" path="res://core/transitions/SingleStateTransition.gd" id="12_io20w"]
+[ext_resource type="Script" uid="uid://ehhslnrkele0" path="res://core/state/StateTransition.gd" id="13_bdibf"]
+[ext_resource type="Script" uid="uid://hkiqu4n01nkp" path="res://core/conditions/TimerCondition.gd" id="14_dq36s"]
 
 [sub_resource type="Resource" id="Resource_bmhca"]
 script = ExtResource("2_t25wh")
@@ -109,8 +111,20 @@ script = ExtResource("4_4bkjc")
 weapons = Array[ExtResource("5_phy6y")]([SubResource("Resource_uehtw"), SubResource("Resource_614sa")])
 metadata/_custom_type_script = "uid://bv11fre7nwmac"
 
+[sub_resource type="Resource" id="Resource_0uvt2"]
+script = ExtResource("14_dq36s")
+seconds = 5.0
+metadata/_custom_type_script = "uid://hkiqu4n01nkp"
+
+[sub_resource type="Resource" id="Resource_ekf7g"]
+script = ExtResource("12_io20w")
+target_state = &"rest"
+condition = SubResource("Resource_0uvt2")
+metadata/_custom_type_script = "uid://c8qd4m5yr7n2a"
+
 [resource]
 script = ExtResource("11_p08e1")
 id = &"cowardice"
 actions = Array[ExtResource("1_23w3e")]([SubResource("Resource_s276x"), SubResource("Resource_thyho")])
+transitions = Array[ExtResource("13_bdibf")]([SubResource("Resource_ekf7g")])
 metadata/_custom_type_script = "uid://ch3munoyympvj"

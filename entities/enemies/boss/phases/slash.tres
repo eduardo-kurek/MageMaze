@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://c0nrvxs6gbw6m" path="res://core/shoot/behaviours/ParallelShoot.gd" id="6_4ydli"]
 [ext_resource type="Script" uid="uid://cbiujmcwlh0ob" path="res://core/shoot/behaviours/ShotBehaviour.gd" id="6_5vloc"]
 [ext_resource type="Script" uid="uid://cqv8lycu7p7ij" path="res://core/shoot/behaviours/SpreadShot.gd" id="8_4ydli"]
+[ext_resource type="Script" uid="uid://hkiqu4n01nkp" path="res://core/conditions/TimerCondition.gd" id="13_gmhuv"]
+[ext_resource type="Script" uid="uid://c8qd4m5yr7n2a" path="res://core/transitions/SingleStateTransition.gd" id="14_xjqfj"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_xl2yj"]
 a = Vector2(-6, 0)
@@ -88,8 +90,20 @@ script = ExtResource("2_5er0h")
 weapons = Array[ExtResource("3_dlcmc")]([SubResource("Resource_be5rt")])
 metadata/_custom_type_script = "uid://bv11fre7nwmac"
 
+[sub_resource type="Resource" id="Resource_pq7yd"]
+script = ExtResource("13_gmhuv")
+seconds = 7.0
+metadata/_custom_type_script = "uid://hkiqu4n01nkp"
+
+[sub_resource type="Resource" id="Resource_nmc2l"]
+script = ExtResource("14_xjqfj")
+target_state = &"rest"
+condition = SubResource("Resource_pq7yd")
+metadata/_custom_type_script = "uid://c8qd4m5yr7n2a"
+
 [resource]
 script = ExtResource("2_be5rt")
 id = &"slash"
 actions = Array[ExtResource("1_64unw")]([SubResource("Resource_64unw")])
+transitions = Array[ExtResource("3_qtntg")]([SubResource("Resource_nmc2l")])
 metadata/_custom_type_script = "uid://ch3munoyympvj"

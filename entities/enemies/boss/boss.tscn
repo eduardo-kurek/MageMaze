@@ -4,6 +4,11 @@
 [ext_resource type="Script" uid="uid://c54ujyo7mwi7f" path="res://core/state/StateMachine.gd" id="2_1tw6i"]
 [ext_resource type="Script" uid="uid://ch3munoyympvj" path="res://core/state/State.gd" id="3_y8b5d"]
 [ext_resource type="Resource" uid="uid://so8yoji5iwll" path="res://entities/enemies/boss/phases/crumple.tres" id="4_obb5p"]
+[ext_resource type="Resource" uid="uid://dob54itjamhpa" path="res://entities/enemies/boss/phases/cowardice.tres" id="5_bf4i6"]
+[ext_resource type="Resource" uid="uid://cs1g7k7mxtw77" path="res://entities/enemies/boss/rest.tres" id="6_ncffa"]
+[ext_resource type="Resource" uid="uid://b37lyq88yopqo" path="res://entities/enemies/boss/phases/fury.tres" id="7_pu026"]
+[ext_resource type="Resource" uid="uid://o4x6xfj7c3oi" path="res://entities/enemies/boss/phases/slash.tres" id="8_ywpxm"]
+[ext_resource type="Resource" uid="uid://dxwfbd1rma6dg" path="res://entities/enemies/boss/phases/strike.tres" id="9_42nvh"]
 [ext_resource type="Script" uid="uid://dbmg6k3ybiwpq" path="res://core/components/HealthBar.gd" id="15_bmhca"]
 [ext_resource type="Theme" uid="uid://cjpes1ut702gq" path="res://HealthBarTheme.tres" id="15_obb5p"]
 [ext_resource type="Script" uid="uid://cy5lq46huhoy4" path="res://core/animation/AnimationRequest.gd" id="18_5yybf"]
@@ -149,10 +154,10 @@ position = Vector2(3.5, -5)
 shape = SubResource("RectangleShape2D_bd655")
 debug_color = Color(0.875189, 0.32802927, 0.28960088, 0.41960785)
 
-[node name="StateMachine" type="Node" parent="." unique_id=1772034799]
+[node name="s" type="Node" parent="." unique_id=1772034799]
 process_physics_priority = 1
 script = ExtResource("2_1tw6i")
-states = Array[ExtResource("3_y8b5d")]([ExtResource("4_obb5p")])
+states = Array[ExtResource("3_y8b5d")]([ExtResource("6_ncffa"), ExtResource("5_bf4i6"), ExtResource("4_obb5p"), ExtResource("7_pu026"), ExtResource("8_ywpxm"), ExtResource("9_42nvh")])
 
 [node name="MoveController" type="Node" parent="." unique_id=415153955 node_paths=PackedStringArray("body")]
 script = ExtResource("20_5gfen")
