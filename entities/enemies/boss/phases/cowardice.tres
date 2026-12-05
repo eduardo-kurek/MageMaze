@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="State" format=3 uid="uid://dob54itjamhpa"]
+
+[ext_resource type="Script" uid="uid://dblof0es740ca" path="res://core/state/StateAction.gd" id="1_23w3e"]
+[ext_resource type="Script" uid="uid://cehj7fuxi3aap" path="res://core/direction/CircleDirection.gd" id="2_t25wh"]
+[ext_resource type="Script" uid="uid://ds5aggrivb5eg" path="res://core/actions/MoveAction.gd" id="3_cwdvy"]
+[ext_resource type="Script" uid="uid://bv11fre7nwmac" path="res://core/actions/WeaponAction.gd" id="4_4bkjc"]
+[ext_resource type="Script" uid="uid://q8ev62d6ycnx" path="res://core/shoot/Weapon.gd" id="5_phy6y"]
+[ext_resource type="Script" uid="uid://b21hi32dggour" path="res://core/shoot/BulletDef.gd" id="6_ulcts"]
+[ext_resource type="Texture2D" uid="uid://csfbs54ebaaax" path="res://core/shoot/sprites/convex_2.png" id="7_23w3e"]
+[ext_resource type="Texture2D" uid="uid://t7ehvns33ccj" path="res://core/shoot/sprites/convex.png" id="7_614sa"]
+[ext_resource type="Script" uid="uid://3f7wathpgtw3" path="res://core/direction/FixedDirection.gd" id="8_7ubd7"]
+[ext_resource type="Script" uid="uid://cqv8lycu7p7ij" path="res://core/shoot/behaviours/SpreadShot.gd" id="9_dyf2r"]
+[ext_resource type="Script" uid="uid://cmu0vkbsq2hya" path="res://core/shoot/behaviours/RotatingShot.gd" id="10_0qjl1"]
+[ext_resource type="Script" uid="uid://ch3munoyympvj" path="res://core/state/State.gd" id="11_p08e1"]
+[ext_resource type="Script" uid="uid://ehhslnrkele0" path="res://core/state/StateTransition.gd" id="12_io20w"]
+
+[sub_resource type="Resource" id="Resource_bmhca"]
+script = ExtResource("2_t25wh")
+radius = 5.0
+metadata/_custom_type_script = "uid://cehj7fuxi3aap"
+
+[sub_resource type="Resource" id="Resource_s276x"]
+resource_local_to_scene = true
+script = ExtResource("3_cwdvy")
+direction = SubResource("Resource_bmhca")
+speed = 20.0
+metadata/_custom_type_script = "uid://ds5aggrivb5eg"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fgpxg"]
+radius = 2.0
+
+[sub_resource type="Resource" id="Resource_rraby"]
+script = ExtResource("6_ulcts")
+texture = ExtResource("7_614sa")
+shape = SubResource("CircleShape2D_fgpxg")
+tint = Color(0.8823207, 0, 0.10350294, 1)
+speed = 200.0
+damage = 80
+metadata/_custom_type_script = "uid://b21hi32dggour"
+
+[sub_resource type="Resource" id="Resource_7pu2a"]
+script = ExtResource("8_7ubd7")
+metadata/_custom_type_script = "uid://3f7wathpgtw3"
+
+[sub_resource type="Resource" id="Resource_0llct"]
+script = ExtResource("9_dyf2r")
+angle_degrees = 360.0
+count = 4
+distribution = 1
+metadata/_custom_type_script = "uid://cqv8lycu7p7ij"
+
+[sub_resource type="Resource" id="Resource_4yhmp"]
+script = ExtResource("10_0qjl1")
+step_degrees = 8.0
+next = SubResource("Resource_0llct")
+metadata/_custom_type_script = "uid://cmu0vkbsq2hya"
+
+[sub_resource type="Resource" id="Resource_uehtw"]
+script = ExtResource("5_phy6y")
+pattern = SubResource("Resource_4yhmp")
+direction_source = SubResource("Resource_7pu2a")
+bullet = SubResource("Resource_rraby")
+fire_rate = 50.0
+bullet_layer = 1024
+bullet_mask = 5
+metadata/_custom_type_script = "uid://q8ev62d6ycnx"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_23w3e"]
+radius = 3.0
+
+[sub_resource type="Resource" id="Resource_cwdvy"]
+script = ExtResource("6_ulcts")
+texture = ExtResource("7_23w3e")
+shape = SubResource("CircleShape2D_23w3e")
+tint = Color(0.7105438, 0.36368912, 0, 1)
+speed = 150.0
+damage = 120
+metadata/_custom_type_script = "uid://b21hi32dggour"
+
+[sub_resource type="Resource" id="Resource_4bkjc"]
+script = ExtResource("8_7ubd7")
+metadata/_custom_type_script = "uid://3f7wathpgtw3"
+
+[sub_resource type="Resource" id="Resource_phy6y"]
+script = ExtResource("9_dyf2r")
+angle_degrees = 360.0
+count = 4
+distribution = 1
+metadata/_custom_type_script = "uid://cqv8lycu7p7ij"
+
+[sub_resource type="Resource" id="Resource_ulcts"]
+script = ExtResource("10_0qjl1")
+step_degrees = -10.0
+next = SubResource("Resource_phy6y")
+metadata/_custom_type_script = "uid://cmu0vkbsq2hya"
+
+[sub_resource type="Resource" id="Resource_614sa"]
+script = ExtResource("5_phy6y")
+pattern = SubResource("Resource_ulcts")
+direction_source = SubResource("Resource_4bkjc")
+bullet = SubResource("Resource_cwdvy")
+fire_rate = 40.0
+bullet_layer = 1024
+bullet_mask = 5
+metadata/_custom_type_script = "uid://q8ev62d6ycnx"
+
+[sub_resource type="Resource" id="Resource_thyho"]
+script = ExtResource("4_4bkjc")
+weapons = Array[ExtResource("5_phy6y")]([SubResource("Resource_uehtw"), SubResource("Resource_614sa")])
+metadata/_custom_type_script = "uid://bv11fre7nwmac"
+
+[resource]
+script = ExtResource("11_p08e1")
+id = &"cowardice"
+actions = Array[ExtResource("1_23w3e")]([SubResource("Resource_s276x"), SubResource("Resource_thyho")])
+metadata/_custom_type_script = "uid://ch3munoyympvj"

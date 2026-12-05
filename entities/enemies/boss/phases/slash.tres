@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="State" format=3 uid="uid://o4x6xfj7c3oi"]
+
+[ext_resource type="Script" uid="uid://dblof0es740ca" path="res://core/state/StateAction.gd" id="1_64unw"]
+[ext_resource type="Script" uid="uid://bv11fre7nwmac" path="res://core/actions/WeaponAction.gd" id="2_5er0h"]
+[ext_resource type="Script" uid="uid://ch3munoyympvj" path="res://core/state/State.gd" id="2_be5rt"]
+[ext_resource type="Script" uid="uid://q8ev62d6ycnx" path="res://core/shoot/Weapon.gd" id="3_dlcmc"]
+[ext_resource type="Script" uid="uid://ehhslnrkele0" path="res://core/state/StateTransition.gd" id="3_qtntg"]
+[ext_resource type="Script" uid="uid://cmu0vkbsq2hya" path="res://core/shoot/behaviours/RotatingShot.gd" id="4_anvol"]
+[ext_resource type="Resource" uid="uid://ckejawp1rhuju" path="res://entities/enemies/boss/phases/bullet.tres" id="4_c5q41"]
+[ext_resource type="Script" uid="uid://3f7wathpgtw3" path="res://core/direction/FixedDirection.gd" id="5_5vloc"]
+[ext_resource type="Script" uid="uid://c0nrvxs6gbw6m" path="res://core/shoot/behaviours/ParallelShoot.gd" id="6_4ydli"]
+
+[sub_resource type="Resource" id="Resource_5vloc"]
+script = ExtResource("5_5vloc")
+metadata/_custom_type_script = "uid://3f7wathpgtw3"
+
+[sub_resource type="Resource" id="Resource_c5q41"]
+script = ExtResource("6_4ydli")
+spacing = 40.0
+metadata/_custom_type_script = "uid://c0nrvxs6gbw6m"
+
+[sub_resource type="Resource" id="Resource_qtntg"]
+script = ExtResource("4_anvol")
+step_degrees = 120.0
+next = SubResource("Resource_c5q41")
+metadata/_custom_type_script = "uid://cmu0vkbsq2hya"
+
+[sub_resource type="Resource" id="Resource_be5rt"]
+script = ExtResource("3_dlcmc")
+pattern = SubResource("Resource_qtntg")
+direction_source = SubResource("Resource_5vloc")
+bullet = ExtResource("4_c5q41")
+bullet_layer = 1024
+bullet_mask = 9
+metadata/_custom_type_script = "uid://q8ev62d6ycnx"
+
+[sub_resource type="Resource" id="Resource_64unw"]
+script = ExtResource("2_5er0h")
+weapons = Array[ExtResource("3_dlcmc")]([SubResource("Resource_be5rt")])
+metadata/_custom_type_script = "uid://bv11fre7nwmac"
+
+[resource]
+script = ExtResource("2_be5rt")
+id = &"slash"
+actions = Array[ExtResource("1_64unw")]([SubResource("Resource_64unw")])
+metadata/_custom_type_script = "uid://ch3munoyympvj"

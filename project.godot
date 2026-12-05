@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Platformer Tutorial 2.1 (2026)"
-run/main_scene="res://world.tscn"
+run/main_scene="uid://cncfmfwx0xh6m"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60
 config/icon="res://icon.svg"
