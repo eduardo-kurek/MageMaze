@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://beain82kfpilm" path="res://entities/enemies/ghost/ghost.png" id="1_d33ol"]
 [ext_resource type="Script" uid="uid://c54ujyo7mwi7f" path="res://core/state/StateMachine.gd" id="2_1tw6i"]
 [ext_resource type="Script" uid="uid://ch3munoyympvj" path="res://core/state/State.gd" id="3_y8b5d"]
-[ext_resource type="Resource" uid="uid://b37lyq88yopqo" path="res://entities/enemies/boss/phases/fury.tres" id="4_obb5p"]
+[ext_resource type="Resource" uid="uid://dxwfbd1rma6dg" path="res://entities/enemies/boss/phases/strike.tres" id="4_obb5p"]
 [ext_resource type="Script" uid="uid://dbmg6k3ybiwpq" path="res://core/components/HealthBar.gd" id="15_bmhca"]
 [ext_resource type="Theme" uid="uid://cjpes1ut702gq" path="res://HealthBarTheme.tres" id="15_obb5p"]
 [ext_resource type="Script" uid="uid://cy5lq46huhoy4" path="res://core/animation/AnimationRequest.gd" id="18_5yybf"]
