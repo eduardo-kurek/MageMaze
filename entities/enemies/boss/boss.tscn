@@ -132,10 +132,12 @@ use_facing_suffix = true
 metadata/_custom_type_script = "uid://cy5lq46huhoy4"
 
 [node name="Boss" type="CharacterBody2D" unique_id=1130226890]
+scale = Vector2(1.6000001, 1.6000001)
 collision_layer = 0
 motion_mode = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1693290011]
+modulate = Color(0.5176471, 0.2784314, 0.54509807, 1)
 sprite_frames = SubResource("SpriteFrames_pjm2t")
 animation = &"idle_down"
 autoplay = "idle_right"
@@ -167,7 +169,7 @@ metadata/_custom_type_script = "uid://ctoa6d7cvygfe"
 [node name="HealthComponent" type="Node" parent="." unique_id=715823152 node_paths=PackedStringArray("hurtbox")]
 script = ExtResource("21_2fbl3")
 hurtbox = NodePath("../HurtBox")
-max_health = 15000
+max_health = 20000
 metadata/_custom_type_script = "uid://c4kh1s4uxsg54"
 
 [node name="DeathComponent" type="Node" parent="." unique_id=1861225909 node_paths=PackedStringArray("health", "target")]

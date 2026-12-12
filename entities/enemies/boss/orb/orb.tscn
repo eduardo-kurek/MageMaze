@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://ctoa6d7cvygfe" path="res://core/controllers/MoveController.gd" id="14_controller"]
 [ext_resource type="Texture2D" uid="uid://cu6i4f6rtij4f" path="res://core/shoot/sprites/prism.png" id="15_yam46"]
 [ext_resource type="Texture2D" uid="uid://beain82kfpilm" path="res://entities/enemies/ghost/ghost.png" id="17_yam46"]
+[ext_resource type="Texture2D" uid="uid://t7ehvns33ccj" path="res://core/shoot/sprites/convex.png" id="18_omvll"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2111m"]
 atlas = ExtResource("17_yam46")
@@ -74,7 +75,7 @@ speed = 220.0
 
 [sub_resource type="Resource" id="Resource_e57wn"]
 script = ExtResource("7_timer")
-seconds = 20.0
+seconds = 3.0
 metadata/_custom_type_script = "uid://hkiqu4n01nkp"
 
 [sub_resource type="Resource" id="Resource_xw38f"]
@@ -98,7 +99,8 @@ texture = ExtResource("15_yam46")
 shape = SubResource("CircleShape2D_um7p6")
 tint = Color(0.8447016, 0.9446213, 1.540184e-06, 1)
 speed = 100.0
-damage = 30
+damage = 50
+lifetime = 3.5
 metadata/_custom_type_script = "uid://b21hi32dggour"
 
 [sub_resource type="Resource" id="Resource_e078t"]
@@ -120,12 +122,40 @@ bullet_layer = 1024
 bullet_mask = 5
 metadata/_custom_type_script = "uid://q8ev62d6ycnx"
 
-[sub_resource type="Resource" id="Resource_um7p6"]
-script = ExtResource("9_weapon_action")
-weapons = Array[ExtResource("10_weapon")]([SubResource("Resource_yam46")])
-metadata/_custom_type_script = "uid://bv11fre7nwmac"
+[sub_resource type="Resource" id="Resource_s4voh"]
+script = ExtResource("13_bullet")
+texture = ExtResource("18_omvll")
+shape = SubResource("CircleShape2D_um7p6")
+tint = Color(3.3691526e-07, 0.22326916, 0.2232692, 1)
+speed = 100.0
+damage = 75
+metadata/_custom_type_script = "uid://b21hi32dggour"
 
 [sub_resource type="Resource" id="Resource_v7snv"]
+script = ExtResource("11_group")
+group = &"player"
+metadata/_custom_type_script = "uid://gwsx8auabiqr"
+
+[sub_resource type="Resource" id="Resource_n4anf"]
+script = ExtResource("12_shot")
+metadata/_custom_type_script = "uid://cbiujmcwlh0ob"
+
+[sub_resource type="Resource" id="Resource_da5ap"]
+script = ExtResource("10_weapon")
+pattern = SubResource("Resource_n4anf")
+direction_source = SubResource("Resource_v7snv")
+bullet = SubResource("Resource_s4voh")
+fire_rate = 5.0
+bullet_layer = 1024
+bullet_mask = 5
+metadata/_custom_type_script = "uid://q8ev62d6ycnx"
+
+[sub_resource type="Resource" id="Resource_um7p6"]
+script = ExtResource("9_weapon_action")
+weapons = Array[ExtResource("10_weapon")]([SubResource("Resource_yam46"), SubResource("Resource_da5ap")])
+metadata/_custom_type_script = "uid://bv11fre7nwmac"
+
+[sub_resource type="Resource" id="Resource_6u44k"]
 script = ExtResource("3_state")
 id = &"shooting"
 actions = Array[ExtResource("5_x1aha")]([SubResource("Resource_um7p6")])
@@ -133,7 +163,7 @@ metadata/_custom_type_script = "uid://ch3munoyympvj"
 
 [sub_resource type="Resource" id="Resource_glnp5"]
 script = ExtResource("8_glnp5")
-states = Array[ExtResource("3_state")]([SubResource("Resource_unw8w"), SubResource("Resource_v7snv")])
+states = Array[ExtResource("3_state")]([SubResource("Resource_unw8w"), SubResource("Resource_6u44k")])
 metadata/_custom_type_script = "uid://dhrklmobo1t1"
 
 [sub_resource type="Resource" id="Orbit"]
