@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://occ5ds0rna3f"]
+
+[ext_resource type="Script" uid="uid://djpgjroufb7l0" path="res://misc/MainMenu.gd" id="menu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_np63p"]
+font_size = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_62t1f"]
+font_size = 14
+
+[node name="MainMenu" type="CenterContainer" unique_id=940244195]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("menu")
+
+[node name="Home" type="VBoxContainer" parent="." unique_id=869493771]
+visible = false
+layout_mode = 2
+
+[node name="Title2" type="Label" parent="Home" unique_id=487083421]
+layout_mode = 2
+text = "UTFPR - CM"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Home" unique_id=1083239254]
+layout_mode = 2
+text = "MageMaze"
+horizontal_alignment = 1
+
+[node name="Start" type="Button" parent="Home" unique_id=2040390619]
+layout_mode = 2
+text = "Iniciar jogo"
+
+[node name="Boss" type="Button" parent="Home" unique_id=1773025168]
+layout_mode = 2
+text = "Enfrentar chefe"
+
+[node name="Controls" type="Button" parent="Home" unique_id=2014003259]
+layout_mode = 2
+text = "Controles"
+
+[node name="Instructions" type="Button" parent="Home" unique_id=2085949326]
+layout_mode = 2
+text = "Instruções"
+
+[node name="Credits" type="Button" parent="Home" unique_id=282737324]
+layout_mode = 2
+text = "Créditos"
+
+[node name="BossChallenge" type="VBoxContainer" parent="." unique_id=319902231]
+visible = false
+layout_mode = 2
+
+[node name="Title" type="Label" parent="BossChallenge" unique_id=1603926643]
+layout_mode = 2
+text = "Enfrentar chefe"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="BossChallenge" unique_id=1682129780]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+text = "Nesse modo, você vai direto para o chefe. Porém terá a sua vida reduzida, pois não coletou os power ups pelo caminho."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Confirm" type="Button" parent="BossChallenge" unique_id=1609214517]
+layout_mode = 2
+text = "Confirmar"
+
+[node name="Back" type="Button" parent="BossChallenge" unique_id=2002494217]
+layout_mode = 2
+text = "Voltar"
+
+[node name="Controls" type="VBoxContainer" parent="." unique_id=2052961025]
+visible = false
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Controls" unique_id=1959899591]
+layout_mode = 2
+text = "Controles"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Controls" unique_id=1165938460]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+text = "W, A, S, D — mover
+Mouse — mirar
+Clique esquerdo — ligar ou desligar os tiros
+Clique direito — dash para esquivar"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="Controls" unique_id=2029380305]
+layout_mode = 2
+text = "Voltar ao menu"
+
+[node name="Instructions" type="VBoxContainer" parent="." unique_id=2119800225]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Instructions" unique_id=2106907893]
+layout_mode = 2
+text = "Instruções"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Instructions" unique_id=1356997807]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+text = "Seu objetivo é explorar a salas e encontrar um portal azul que o leva para o chefe. O jogo é finalizado ao derrotá-lo. Mate os inimigos pelo caminho e colete um power up que aumenta sua vida máxima.
+
+Dica para o chefe: não tenha pressa, apenas atire nele quando tiver um bom posicionamento. Mantenha distância quando sua vida estiver baixa. Priorize rotacionar na mesma direção que há o vão entre os tiros. Priorize esquivar dos tiros mais fortes. Use o dash para escapar."
+label_settings = SubResource("LabelSettings_np63p")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="Instructions" unique_id=304729468]
+layout_mode = 2
+text = "Voltar ao menu"
+
+[node name="Credits" type="VBoxContainer" parent="." unique_id=349040349]
+visible = false
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Credits" unique_id=148539430]
+layout_mode = 2
+text = "Créditos"
+horizontal_alignment = 1
+
+[node name="UTFPR" type="Label" parent="Credits" unique_id=47166382]
+layout_mode = 2
+text = "UTFPR - CM"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Credits" unique_id=1474497955]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+text = "
+Código e jogabilidade: Eduardo Kurek
+Design dos inimigos: Eduardo Kurek
+Design do mapa: Eduardo Kurek
+Design do boss: Eduardo Kurek
+Artes do mapa e inimigos: João Pedro Inoe
+"
+label_settings = SubResource("LabelSettings_62t1f")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="Credits" unique_id=1268466525]
+layout_mode = 2
+text = "Voltar ao menu"
+
+[connection signal="pressed" from="Home/Start" to="." method="_start_game"]
+[connection signal="pressed" from="Home/Boss" to="." method="_open_boss_challenge"]
+[connection signal="pressed" from="Home/Controls" to="." method="_open_controls"]
+[connection signal="pressed" from="Home/Instructions" to="." method="_open_instructions"]
+[connection signal="pressed" from="Home/Credits" to="." method="_open_credits"]
+[connection signal="pressed" from="BossChallenge/Confirm" to="." method="_start_boss_challenge"]
+[connection signal="pressed" from="BossChallenge/Back" to="." method="_open_home"]
+[connection signal="pressed" from="Controls/Back" to="." method="_open_home"]
+[connection signal="pressed" from="Instructions/Back" to="." method="_open_home"]
+[connection signal="pressed" from="Credits/Back" to="." method="_open_home"]

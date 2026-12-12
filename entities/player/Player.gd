@@ -2,7 +2,6 @@ class_name Player
 extends CharacterBody2D
 
 @onready var health_component : HealthComponent = $HealthComponent
-
 @export var max_health: IntStat
 
 var _entry_max_health := 0
@@ -20,14 +19,11 @@ func _on_died() -> void:
 
 func _restart_arena() -> void:
 	var arena := load(get_tree().current_scene.scene_file_path) as PackedScene
-	var error := enter_arena(arena, _entry_max_health, _entry_max_health)
-	if error != OK:
-		push_error("Falha ao reiniciar a arena: " + error_string(error))
-
+	enter_arena(arena, _entry_max_health, _entry_max_health)
+	
 func enter_arena(scene: PackedScene, maximum: int, current: int) -> Error:
 	var arena := scene.instantiate()
 	var next_player: Player = arena.get_node("Player")
-	# Apply the checkpoint after the new health component and HUD initialize.
 	arena.ready.connect(next_player.restore_health_stats.bind(maximum, current),
 		CONNECT_DEFERRED | CONNECT_ONE_SHOT)
 	var error := get_tree().change_scene_to_node(arena)

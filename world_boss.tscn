@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://cfxsxppsnkb8w" path="res://entities/enemies/boss/boss.tscn" id="4_ubfp7"]
 [ext_resource type="PackedScene" path="res://entities/enemies/boss/orb/orb.tscn" id="5_orb"]
 
+[ext_resource type="Script" path="res://level/BossArena.gd" id="arena_script"]
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dwbse"]
 texture = ExtResource("2_ubfp7")
 texture_region_size = Vector2i(32, 32)
@@ -26,6 +28,7 @@ physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_dwbse")
 
 [node name="World" type="Node2D" unique_id=1718872570]
+script = ExtResource("arena_script")
 
 [node name="BulletSpawner" type="Node2D" parent="." unique_id=728968868]
 z_index = 1
