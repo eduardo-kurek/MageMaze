@@ -6,9 +6,10 @@
 [ext_resource type="Script" uid="uid://ch3munoyympvj" path="res://core/state/State.gd" id="4_5jnem"]
 [ext_resource type="Script" uid="uid://q8ev62d6ycnx" path="res://core/shoot/Weapon.gd" id="4_weapon"]
 [ext_resource type="Script" uid="uid://chnuwt386w1pu" path="res://core/direction/RandomDirection.gd" id="5_854lg"]
-[ext_resource type="Script" uid="uid://c8qd4m5yr7n2a" path="res://core/state/SingleStateTransition.gd" id="6_3sxs5"]
+[ext_resource type="Script" uid="uid://c8qd4m5yr7n2a" path="res://core/transitions/SingleStateTransition.gd" id="6_3sxs5"]
 [ext_resource type="Script" uid="uid://bdqsw6i6f4jwx" path="res://core/conditions/ProximityCondition.gd" id="6_rsitr"]
 [ext_resource type="Script" uid="uid://cyp41n3h0mns2" path="res://core/distance/GroupDistance.gd" id="7_6ut85"]
+[ext_resource type="Script" uid="uid://ehhslnrkele0" path="res://core/state/StateTransition.gd" id="7_pe8et"]
 [ext_resource type="Script" uid="uid://dblof0es740ca" path="res://core/state/StateAction.gd" id="8_state_action"]
 [ext_resource type="Script" uid="uid://bv11fre7nwmac" path="res://core/actions/WeaponAction.gd" id="8_weapon_action"]
 [ext_resource type="Script" uid="uid://cbiujmcwlh0ob" path="res://core/shoot/behaviours/ShotBehaviour.gd" id="13_23x4p"]
@@ -125,20 +126,20 @@ metadata/_custom_type_script = "uid://cyp41n3h0mns2"
 [sub_resource type="Resource" id="Resource_yyg28"]
 script = ExtResource("6_rsitr")
 source = SubResource("Resource_rsitr")
-threshold = 175.0
+threshold = 250.0
 metadata/_custom_type_script = "uid://bdqsw6i6f4jwx"
 
 [sub_resource type="Resource" id="Resource_3sxs5"]
 script = ExtResource("6_3sxs5")
-condition = SubResource("Resource_yyg28")
 target_state = &"chase"
+condition = SubResource("Resource_yyg28")
 metadata/_custom_type_script = "uid://ehhslnrkele0"
 
 [sub_resource type="Resource" id="Resource_854lg"]
 script = ExtResource("4_5jnem")
 id = &"wander"
 actions = Array[ExtResource("8_state_action")]([SubResource("Resource_23x4p")])
-transitions = Array[ExtResource("6_3sxs5")]([SubResource("Resource_3sxs5")])
+transitions = Array[ExtResource("7_pe8et")]([SubResource("Resource_3sxs5")])
 metadata/_custom_type_script = "uid://ch3munoyympvj"
 
 [sub_resource type="Resource" id="Resource_wdnap"]
@@ -149,7 +150,7 @@ metadata/_custom_type_script = "uid://gwsx8auabiqr"
 [sub_resource type="Resource" id="Resource_s3bul"]
 script = ExtResource("14_23x4p")
 direction = SubResource("Resource_wdnap")
-speed = 120.0
+speed = 100.0
 metadata/_custom_type_script = "uid://ds5aggrivb5eg"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_np50j"]
@@ -179,7 +180,6 @@ script = ExtResource("4_weapon")
 pattern = SubResource("Resource_24inu")
 direction_source = SubResource("Resource_6gwcs")
 bullet = SubResource("Resource_trfh3")
-fire_rate = 40.0
 bullet_layer = 1024
 bullet_mask = 5
 metadata/_custom_type_script = "uid://q8ev62d6ycnx"
@@ -212,7 +212,7 @@ script = ExtResource("4_weapon")
 pattern = SubResource("Resource_m5x47")
 direction_source = SubResource("Resource_rs112")
 bullet = SubResource("Resource_e6frh")
-fire_rate = 20.0
+fire_rate = 15.0
 bullet_layer = 1024
 bullet_mask = 5
 metadata/_custom_type_script = "uid://q8ev62d6ycnx"
@@ -247,21 +247,21 @@ metadata/_custom_type_script = "uid://cyp41n3h0mns2"
 [sub_resource type="Resource" id="Resource_uwhgv"]
 script = ExtResource("6_rsitr")
 source = SubResource("Resource_n2ad1")
-threshold = 175.0
+threshold = 300.0
 mode = 1
 metadata/_custom_type_script = "uid://bdqsw6i6f4jwx"
 
 [sub_resource type="Resource" id="Resource_0lyjv"]
 script = ExtResource("6_3sxs5")
-condition = SubResource("Resource_uwhgv")
 target_state = &"wander"
+condition = SubResource("Resource_uwhgv")
 metadata/_custom_type_script = "uid://ehhslnrkele0"
 
 [sub_resource type="Resource" id="Resource_hjiko"]
 script = ExtResource("4_5jnem")
 id = &"chase"
 actions = Array[ExtResource("8_state_action")]([SubResource("Resource_s3bul"), SubResource("Resource_ob5uu"), SubResource("Resource_5q72j")])
-transitions = Array[ExtResource("6_3sxs5")]([SubResource("Resource_0lyjv")])
+transitions = Array[ExtResource("7_pe8et")]([SubResource("Resource_0lyjv")])
 metadata/_custom_type_script = "uid://ch3munoyympvj"
 
 [sub_resource type="Resource" id="Resource_u4wqd"]
