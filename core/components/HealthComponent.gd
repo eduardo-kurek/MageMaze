@@ -85,3 +85,6 @@ func set_max_health(_max_health: int):
 	max_health = _max_health
 	_current_health = mini(_current_health, max_health)
 	max_health_changed.emit(old, _max_health)
+
+func restore_health(amount: int) -> void:
+	_set_health(clampi(amount, 0, max_health))
