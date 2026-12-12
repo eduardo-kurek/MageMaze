@@ -108,7 +108,7 @@ horizontal_alignment = 1
 [node name="Text" type="Label" parent="Instructions" unique_id=1356997807]
 custom_minimum_size = Vector2(390, 0)
 layout_mode = 2
-text = "Seu objetivo é explorar a salas e encontrar um portal azul que o leva para o chefe. O jogo é finalizado ao derrotá-lo. Mate os inimigos pelo caminho e colete um power up que aumenta sua vida máxima.
+text = "Seu objetivo é explorar a salas e encontrar um portal azul que o leva para o chefe. O jogo é finalizado ao derrotá-lo. Mate os inimigos pelo caminho e colete um power up que aumenta sua vida máxima. Tempo estimado de jogatina: 7~12 min.
 
 Dica para o chefe: não tenha pressa, apenas atire nele quando tiver um bom posicionamento. Mantenha distância quando sua vida estiver baixa. Priorize rotacionar na mesma direção que há o vão entre os tiros. Priorize esquivar dos tiros mais fortes. Use o dash para escapar."
 label_settings = SubResource("LabelSettings_np63p")
