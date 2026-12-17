@@ -225,6 +225,7 @@ transitions = Array[ExtResource("7_7thud")]([SubResource("Resource_rsitr")])
 metadata/_custom_type_script = "uid://ch3munoyympvj"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wuv6x"]
+radius = 7.0
 
 [sub_resource type="Resource" id="Resource_50fht"]
 script = ExtResource("12_we0b7")
