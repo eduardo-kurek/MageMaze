@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://djpgjroufb7l0" path="res://misc/MainMenu.gd" id="menu"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_np63p"]
-font_size = 12
-
 [sub_resource type="LabelSettings" id="LabelSettings_62t1f"]
 font_size = 14
+
+[sub_resource type="LabelSettings" id="LabelSettings_np63p"]
+font_size = 12
 
 [node name="MainMenu" type="CenterContainer" unique_id=940244195]
 anchors_preset = 15
@@ -75,7 +75,6 @@ layout_mode = 2
 text = "Voltar"
 
 [node name="Controls" type="VBoxContainer" parent="." unique_id=2052961025]
-visible = false
 layout_mode = 2
 
 [node name="Title" type="Label" parent="Controls" unique_id=1959899591]
@@ -83,14 +82,44 @@ layout_mode = 2
 text = "Controles"
 horizontal_alignment = 1
 
-[node name="Text" type="Label" parent="Controls" unique_id=1165938460]
-custom_minimum_size = Vector2(390, 0)
+[node name="Bindings" type="HBoxContainer" parent="Controls" unique_id=878752958]
 layout_mode = 2
-text = "W, A, S, D — mover
-Mouse — mirar
-Clique esquerdo — ligar ou desligar os tiros
-Clique direito — dash para esquivar"
-horizontal_alignment = 1
+theme_override_constants/separation = 16
+
+[node name="KeyboardMouse" type="VBoxContainer" parent="Controls/Bindings" unique_id=1399433201]
+custom_minimum_size = Vector2(228, 0)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Controls/Bindings/KeyboardMouse" unique_id=1672723290]
+layout_mode = 2
+text = "Teclado e mouse"
+label_settings = SubResource("LabelSettings_62t1f")
+
+[node name="Text" type="Label" parent="Controls/Bindings/KeyboardMouse" unique_id=1165938460]
+layout_mode = 2
+text = "W, A, S, D - mover
+Mouse - mirar
+Clique esquerdo - ligar/desligar os tiros
+Clique direito - dash"
+label_settings = SubResource("LabelSettings_np63p")
+autowrap_mode = 3
+
+[node name="Joystick" type="VBoxContainer" parent="Controls/Bindings" unique_id=83532074]
+custom_minimum_size = Vector2(228, 0)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Controls/Bindings/Joystick" unique_id=687974]
+layout_mode = 2
+text = "Joystick"
+label_settings = SubResource("LabelSettings_62t1f")
+
+[node name="Text" type="Label" parent="Controls/Bindings/Joystick" unique_id=1858326119]
+layout_mode = 2
+text = "Analógico esquerdo  - mover
+Analógico direito - mirar
+R1 / RB - ligar/desligar os tiros
+L1 / LB - dash"
+label_settings = SubResource("LabelSettings_np63p")
 autowrap_mode = 3
 
 [node name="Back" type="Button" parent="Controls" unique_id=2029380305]
@@ -98,6 +127,7 @@ layout_mode = 2
 text = "Voltar ao menu"
 
 [node name="Instructions" type="VBoxContainer" parent="." unique_id=2119800225]
+visible = false
 layout_mode = 2
 
 [node name="Title" type="Label" parent="Instructions" unique_id=2106907893]
