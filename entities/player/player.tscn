@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dj3ildfushq2" path="res://entities/player/player.png" id="2_rkbax"]
 [ext_resource type="Script" uid="uid://ch3munoyympvj" path="res://core/state/State.gd" id="3_qiwj3"]
 [ext_resource type="Script" uid="uid://dblof0es740ca" path="res://core/state/StateAction.gd" id="4_26q78"]
-[ext_resource type="Script" uid="uid://cadihsa6qdpbj" path="res://core/direction/InputDirection.gd" id="5_bectd"]
+[ext_resource type="Script" uid="uid://cadihsa6qdpbj" path="res://core/direction/InputVectorDirection.gd" id="5_bectd"]
 [ext_resource type="Script" uid="uid://ds5aggrivb5eg" path="res://core/actions/MoveAction.gd" id="6_wvtmh"]
 [ext_resource type="Script" uid="uid://ehhslnrkele0" path="res://core/state/StateTransition.gd" id="7_7thud"]
 [ext_resource type="Script" uid="uid://dhrklmobo1t1" path="res://core/actions/StateMachineAction.gd" id="7_a1qjk"]
@@ -299,6 +299,10 @@ metadata/_custom_type_script = "uid://dhrklmobo1t1"
 
 [sub_resource type="Resource" id="Resource_qpopc"]
 script = ExtResource("5_bectd")
+left_action = &"move_left"
+right_action = &"move_right"
+up_action = &"move_up"
+down_action = &"move_down"
 metadata/_custom_type_script = "uid://cadihsa6qdpbj"
 
 [sub_resource type="Resource" id="Resource_wuv6x"]
