@@ -10,7 +10,7 @@ signal died
 @export var hurtbox: Area2D
 @export var max_health := 800
 @export var regen_amount := 0
-@export_range(0.1, 60.0, 0.1, "or_greater") var regen_interval := 1.0
+@export_range(0.1, 60.0, 0.01, "or_greater") var regen_interval := 1.0
 @export var invincible := false
 
 var current_health: int:
