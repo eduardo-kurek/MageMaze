@@ -323,9 +323,14 @@ metadata/_custom_type_script = "uid://ds5aggrivb5eg"
 
 [sub_resource type="Resource" id="Resource_np63p"]
 script = ExtResource("9_mtric")
-action = &"dash"
+action = &"dash_mouse"
 input_method = 0
 metadata/_custom_type_script = "uid://k2k2jn7naq2x"
+
+[sub_resource type="Resource" id="Resource_dash_joystick_input"]
+script = ExtResource("9_mtric")
+action = &"dash_joystick"
+input_method = 0
 
 [sub_resource type="Resource" id="Resource_0eo6o"]
 script = ExtResource("19_24ehl")
@@ -339,15 +344,24 @@ metadata/_custom_type_script = "uid://c5smop71ubxeu"
 
 [sub_resource type="Resource" id="Resource_7d4w7"]
 script = ExtResource("10_np63p")
-target_state = &"dashing"
+target_state = &"dashing_mouse"
 condition = SubResource("Resource_ttr27")
 metadata/_custom_type_script = "uid://ehhslnrkele0"
+
+[sub_resource type="Resource" id="Resource_dash_joystick_condition"]
+script = ExtResource("20_gt4e4")
+conditions = Array[ExtResource("18_wq0jh")]([SubResource("Resource_dash_joystick_input"), SubResource("Resource_0eo6o")])
+
+[sub_resource type="Resource" id="Resource_dash_joystick_transition"]
+script = ExtResource("10_np63p")
+target_state = &"dashing_joystick"
+condition = SubResource("Resource_dash_joystick_condition")
 
 [sub_resource type="Resource" id="Resource_x74yi"]
 script = ExtResource("3_qiwj3")
 id = &"moving"
 actions = Array[ExtResource("4_26q78")]([SubResource("Resource_wuv6x")])
-transitions = Array[ExtResource("7_7thud")]([SubResource("Resource_7d4w7")])
+transitions = Array[ExtResource("7_7thud")]([SubResource("Resource_7d4w7"), SubResource("Resource_dash_joystick_transition")])
 metadata/_custom_type_script = "uid://ch3munoyympvj"
 
 [sub_resource type="Resource" id="Resource_v2m21"]
@@ -360,6 +374,20 @@ direction = SubResource("Resource_v2m21")
 speed = 650.0
 duration = 0.2
 metadata/_custom_type_script = "uid://bumn35b0lw6ey"
+
+[sub_resource type="Resource" id="Resource_dash_joystick_direction"]
+script = ExtResource("5_bectd")
+left_action = &"move_left"
+right_action = &"move_right"
+up_action = &"move_up"
+down_action = &"move_down"
+normalize_output = true
+
+[sub_resource type="Resource" id="Resource_dash_joystick_action"]
+script = ExtResource("18_wuv6x")
+direction = SubResource("Resource_dash_joystick_direction")
+speed = 650.0
+duration = 0.2
 
 [sub_resource type="Resource" id="Resource_13wue"]
 script = ExtResource("22_bwdx1")
@@ -379,14 +407,20 @@ metadata/_custom_type_script = "uid://ehhslnrkele0"
 
 [sub_resource type="Resource" id="Resource_in47s"]
 script = ExtResource("3_qiwj3")
-id = &"dashing"
+id = &"dashing_mouse"
 actions = Array[ExtResource("4_26q78")]([SubResource("Resource_k40ii"), SubResource("Resource_13wue")])
 transitions = Array[ExtResource("7_7thud")]([SubResource("Resource_e24eq")])
 metadata/_custom_type_script = "uid://ch3munoyympvj"
 
+[sub_resource type="Resource" id="Resource_dashing_joystick"]
+script = ExtResource("3_qiwj3")
+id = &"dashing_joystick"
+actions = Array[ExtResource("4_26q78")]([SubResource("Resource_dash_joystick_action"), SubResource("Resource_13wue")])
+transitions = Array[ExtResource("7_7thud")]([SubResource("Resource_e24eq")])
+
 [sub_resource type="Resource" id="Resource_2soq1"]
 script = ExtResource("7_a1qjk")
-states = Array[ExtResource("3_qiwj3")]([SubResource("Resource_x74yi"), SubResource("Resource_in47s")])
+states = Array[ExtResource("3_qiwj3")]([SubResource("Resource_x74yi"), SubResource("Resource_in47s"), SubResource("Resource_dashing_joystick")])
 metadata/_custom_type_script = "uid://dhrklmobo1t1"
 
 [sub_resource type="Resource" id="Resource_sglur"]
