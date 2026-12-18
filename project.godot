@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="MageMaze"
-run/main_scene="res://misc/MainMenu.tscn"
+run/main_scene="uid://bf78qwnwm51pa"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60
 config/icon="uid://2nmkmbi6yq06"

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bf78qwnwm51pa"]
+
+[ext_resource type="Script" uid="uid://b3l1wjy45v78v" path="res://logo_utfpr.gd" id="1_r6800"]
+[ext_resource type="Texture2D" uid="uid://77ueft32gipk" path="res://misc/logo_utfpr.png" id="2_gx6ss"]
+
+[node name="LogoUtfpr" type="Control" unique_id=1968500237]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r6800")
+
+[node name="LogoUtfpr" type="Sprite2D" parent="." unique_id=638934289]
+position = Vector2(267, 142)
+texture = ExtResource("2_gx6ss")
+
+[node name="Timer" type="Timer" parent="." unique_id=1029630458]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
