@@ -23,7 +23,7 @@ metadata/_custom_type_script = "uid://gwsx8auabiqr"
 [sub_resource type="Resource" id="Resource_pbbjv"]
 script = ExtResource("4_cudxl")
 direction = SubResource("Resource_cudxl")
-speed = 300.0
+speed = 170.0
 duration = 0.7
 metadata/_custom_type_script = "uid://bumn35b0lw6ey"
 
@@ -92,10 +92,11 @@ radius = 3.0
 script = ExtResource("7_cudxl")
 texture = ExtResource("8_fsch5")
 shape = SubResource("CircleShape2D_8oy6d")
+scale = 0.65
 tint = Color(0.38851365, 0.0019061703, 0.7186825, 1)
-speed = 250.0
-damage = 125
-lifetime = 2.0
+speed = 120.0
+damage = 60
+lifetime = 1.8
 metadata/_custom_type_script = "uid://b21hi32dggour"
 
 [sub_resource type="Resource" id="Resource_jww5o"]
@@ -105,7 +106,7 @@ metadata/_custom_type_script = "uid://3f7wathpgtw3"
 [sub_resource type="Resource" id="Resource_1m7g5"]
 script = ExtResource("10_nmc2l")
 angle_degrees = 360.0
-count = 30
+count = 14
 distribution = 1
 metadata/_custom_type_script = "uid://cqv8lycu7p7ij"
 

@@ -29,6 +29,7 @@
 [ext_resource type="Script" uid="uid://7jkgba2rb85e" path="res://core/animation/LocomotionAnimator.gd" id="23_lexrg"]
 [ext_resource type="Script" uid="uid://lobcso881687" path="res://core/direction/VelocityDirection.gd" id="24_e6frh"]
 [ext_resource type="Script" uid="uid://cy5lq46huhoy4" path="res://core/animation/AnimationRequest.gd" id="25_m5x47"]
+[ext_resource type="Script" path="res://core/components/ContactHazard.gd" id="26_contact"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2111m"]
 atlas = ExtResource("1_mtpoh")
@@ -115,7 +116,7 @@ metadata/_custom_type_script = "uid://chnuwt386w1pu"
 [sub_resource type="Resource" id="Resource_23x4p"]
 script = ExtResource("14_23x4p")
 direction = SubResource("Resource_tqh6p")
-speed = 10.0
+speed = 6.0
 metadata/_custom_type_script = "uid://ds5aggrivb5eg"
 
 [sub_resource type="Resource" id="Resource_rsitr"]
@@ -150,7 +151,7 @@ metadata/_custom_type_script = "uid://gwsx8auabiqr"
 [sub_resource type="Resource" id="Resource_s3bul"]
 script = ExtResource("14_23x4p")
 direction = SubResource("Resource_wdnap")
-speed = 100.0
+speed = 45.0
 metadata/_custom_type_script = "uid://ds5aggrivb5eg"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_np50j"]
@@ -160,11 +161,11 @@ radius = 12.0
 script = ExtResource("3_bullet")
 texture = ExtResource("14_m5x47")
 shape = SubResource("CircleShape2D_np50j")
-scale = 0.5
+scale = 0.35
 tint = Color(0.8055684, 0.1724143, 0.33098996, 1)
-speed = 200.0
-damage = 20
-lifetime = 1.5
+speed = 95.0
+damage = 15
+lifetime = 1.3
 metadata/_custom_type_script = "uid://b21hi32dggour"
 
 [sub_resource type="Resource" id="Resource_6gwcs"]
@@ -181,6 +182,7 @@ script = ExtResource("4_weapon")
 pattern = SubResource("Resource_24inu")
 direction_source = SubResource("Resource_6gwcs")
 bullet = SubResource("Resource_trfh3")
+fire_rate = 5.0
 bullet_layer = 1024
 bullet_mask = 5
 metadata/_custom_type_script = "uid://q8ev62d6ycnx"
@@ -192,10 +194,11 @@ radius = 12.0
 script = ExtResource("3_bullet")
 texture = ExtResource("16_m5x47")
 shape = SubResource("CircleShape2D_m5x47")
+scale = 0.6
 tint = Color(0, 0.3719341, 0.43144524, 1)
-speed = 250.0
-damage = 50
-lifetime = 6.0
+speed = 110.0
+damage = 25
+lifetime = 2.2
 metadata/_custom_type_script = "uid://b21hi32dggour"
 
 [sub_resource type="Resource" id="Resource_rs112"]
@@ -214,7 +217,7 @@ script = ExtResource("4_weapon")
 pattern = SubResource("Resource_m5x47")
 direction_source = SubResource("Resource_rs112")
 bullet = SubResource("Resource_e6frh")
-fire_rate = 15.0
+fire_rate = 4.0
 bullet_layer = 1024
 bullet_mask = 5
 metadata/_custom_type_script = "uid://q8ev62d6ycnx"
@@ -334,8 +337,20 @@ metadata/_custom_type_script = "uid://ctoa6d7cvygfe"
 [node name="HealthComponent" type="Node" parent="." unique_id=715823152 node_paths=PackedStringArray("hurtbox")]
 script = ExtResource("14_trfh3")
 hurtbox = NodePath("../HurtBox")
-max_health = 1000
+max_health = 900
 metadata/_custom_type_script = "uid://c4kh1s4uxsg54"
+
+[node name="ContactHazard" type="Area2D" parent="."]
+collision_layer = 1024
+collision_mask = 4
+script = ExtResource("26_contact")
+damage = 35
+slow_multiplier = 0.45
+slow_duration = 1.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHazard"]
+position = Vector2(0.5, 1)
+shape = SubResource("RectangleShape2D_bd655")
 
 [node name="DeathComponent" type="Node" parent="." unique_id=1861225909 node_paths=PackedStringArray("health", "target")]
 script = ExtResource("15_23x4p")

@@ -26,7 +26,7 @@ metadata/_custom_type_script = "uid://cehj7fuxi3aap"
 [sub_resource type="Resource" id="Resource_g7fvo"]
 script = ExtResource("3_3qos6")
 direction = SubResource("Resource_mu1bv")
-speed = 180.0
+speed = 95.0
 metadata/_custom_type_script = "uid://ds5aggrivb5eg"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gaef4"]
@@ -36,10 +36,11 @@ radius = 4.0
 script = ExtResource("6_2ncnn")
 texture = ExtResource("7_3hvu7")
 shape = SubResource("CircleShape2D_gaef4")
+scale = 0.65
 tint = Color(0.0028067748, 0.351405, 0, 1)
-speed = 150.0
-damage = 50
-lifetime = 5.0
+speed = 85.0
+damage = 30
+lifetime = 2.5
 metadata/_custom_type_script = "uid://b21hi32dggour"
 
 [sub_resource type="Resource" id="Resource_7he83"]
@@ -49,7 +50,7 @@ metadata/_custom_type_script = "uid://3f7wathpgtw3"
 [sub_resource type="Resource" id="Resource_hh7wq"]
 script = ExtResource("9_6k100")
 angle_degrees = 360.0
-count = 12
+count = 8
 distribution = 1
 metadata/_custom_type_script = "uid://cqv8lycu7p7ij"
 
@@ -58,7 +59,7 @@ script = ExtResource("5_2q4uv")
 pattern = SubResource("Resource_hh7wq")
 direction_source = SubResource("Resource_7he83")
 bullet = SubResource("Resource_xu5ns")
-fire_rate = 8.0
+fire_rate = 4.0
 bullet_layer = 1024
 bullet_mask = 5
 metadata/_custom_type_script = "uid://q8ev62d6ycnx"
@@ -71,11 +72,11 @@ b = Vector2(-6, 10)
 script = ExtResource("6_2ncnn")
 texture = ExtResource("10_2ncnn")
 shape = SubResource("SegmentShape2D_3hvu7")
-scale = 1.1
+scale = 0.7
 tint = Color(1.06790104e-07, 0.089752294, 0.089752354, 1)
-speed = 250.0
-damage = 110
-lifetime = 2.0
+speed = 130.0
+damage = 55
+lifetime = 1.8
 metadata/_custom_type_script = "uid://b21hi32dggour"
 
 [sub_resource type="Resource" id="Resource_3hvu7"]
@@ -92,6 +93,7 @@ script = ExtResource("5_2q4uv")
 pattern = SubResource("Resource_58tdp")
 direction_source = SubResource("Resource_3hvu7")
 bullet = SubResource("Resource_2ncnn")
+fire_rate = 5.0
 bullet_layer = 1024
 bullet_mask = 5
 metadata/_custom_type_script = "uid://q8ev62d6ycnx"
