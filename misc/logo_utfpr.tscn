@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bf78qwnwm51pa"]
 
-[ext_resource type="Script" uid="uid://b3l1wjy45v78v" path="res://logo_utfpr.gd" id="1_r6800"]
+[ext_resource type="Script" uid="uid://b3l1wjy45v78v" path="res://misc/logo_utfpr.gd" id="1_r6800"]
 [ext_resource type="Texture2D" uid="uid://77ueft32gipk" path="res://misc/logo_utfpr.png" id="2_gx6ss"]
 
 [node name="LogoUtfpr" type="Control" unique_id=1968500237]
