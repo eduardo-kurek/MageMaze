@@ -37,7 +37,11 @@ No desenvolvimento do código, IA foi utilizada como consulta para as operaçõe
 ## Créditos
 
 Código e jogabilidade: Eduardo Kurek
+
 Design dos inimigos: Eduardo Kurek
+
 Design do mapa: Eduardo Kurek
+
 Design do boss: Eduardo Kurek
+
 Artes do mapa e inimigos: João Pedro Inoe
