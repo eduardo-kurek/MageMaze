@@ -151,6 +151,7 @@ script = ExtResource("12_m5kpv")
 texture = ExtResource("13_6jj1c")
 shape = SubResource("CircleShape2D_np50j")
 tint = Color(0.15495664, 0.008147655, 0.03671799, 1)
+speed = 200.0
 damage = 30
 lifetime = 2.0
 metadata/_custom_type_script = "uid://b21hi32dggour"
