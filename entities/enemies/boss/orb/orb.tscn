@@ -71,7 +71,7 @@ reference = "../ArenaCenter"
 [sub_resource type="Resource" id="Move"]
 script = ExtResource("5_move")
 direction = SubResource("OrbitDirection")
-speed = 220.0
+speed = 110.0
 
 [sub_resource type="Resource" id="Resource_e57wn"]
 script = ExtResource("7_timer")
@@ -97,10 +97,11 @@ radius = 3.0
 script = ExtResource("13_bullet")
 texture = ExtResource("15_yam46")
 shape = SubResource("CircleShape2D_um7p6")
+scale = 0.65
 tint = Color(0.8447016, 0.9446213, 1.540184e-06, 1)
-speed = 100.0
-damage = 50
-lifetime = 3.5
+speed = 65.0
+damage = 30
+lifetime = 2.5
 metadata/_custom_type_script = "uid://b21hi32dggour"
 
 [sub_resource type="Resource" id="Resource_e078t"]
@@ -117,7 +118,7 @@ script = ExtResource("10_weapon")
 pattern = SubResource("Resource_omvll")
 direction_source = SubResource("Resource_e078t")
 bullet = SubResource("Resource_n0q82")
-fire_rate = 35.0
+fire_rate = 10.0
 bullet_layer = 1024
 bullet_mask = 5
 metadata/_custom_type_script = "uid://q8ev62d6ycnx"
@@ -126,9 +127,11 @@ metadata/_custom_type_script = "uid://q8ev62d6ycnx"
 script = ExtResource("13_bullet")
 texture = ExtResource("18_omvll")
 shape = SubResource("CircleShape2D_um7p6")
+scale = 0.65
 tint = Color(3.3691526e-07, 0.22326916, 0.2232692, 1)
-speed = 100.0
-damage = 75
+speed = 75.0
+damage = 40
+lifetime = 2.0
 metadata/_custom_type_script = "uid://b21hi32dggour"
 
 [sub_resource type="Resource" id="Resource_v7snv"]
@@ -145,7 +148,7 @@ script = ExtResource("10_weapon")
 pattern = SubResource("Resource_n4anf")
 direction_source = SubResource("Resource_v7snv")
 bullet = SubResource("Resource_s4voh")
-fire_rate = 5.0
+fire_rate = 3.5
 bullet_layer = 1024
 bullet_mask = 5
 metadata/_custom_type_script = "uid://q8ev62d6ycnx"
