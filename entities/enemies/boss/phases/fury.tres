@@ -14,6 +14,8 @@
 [ext_resource type="Script" uid="uid://c8qd4m5yr7n2a" path="res://core/transitions/SingleStateTransition.gd" id="8_g5iw2"]
 [ext_resource type="Script" uid="uid://3f7wathpgtw3" path="res://core/direction/FixedDirection.gd" id="9_g5iw2"]
 [ext_resource type="Script" uid="uid://cqv8lycu7p7ij" path="res://core/shoot/behaviours/SpreadShot.gd" id="10_nmc2l"]
+[ext_resource type="Script" uid="uid://cy5lq46huhoy4" path="res://core/animation/AnimationRequest.gd" id="shot_request"]
+[ext_resource type="Script" uid="uid://cpne6afdjbl4f" path="res://core/actions/AnimationAction.gd" id="shot_action"]
 
 [sub_resource type="Resource" id="Resource_cudxl"]
 script = ExtResource("4_fsch5")
@@ -134,10 +136,27 @@ target_state = &"waiting"
 condition = SubResource("Resource_eam3y")
 metadata/_custom_type_script = "uid://ehhslnrkele0"
 
+[sub_resource type="Resource" id="Resource_shot_facing"]
+script = ExtResource("4_fsch5")
+group = &"player"
+metadata/_custom_type_script = "uid://gwsx8auabiqr"
+
+[sub_resource type="Resource" id="Resource_shot_request"]
+script = ExtResource("shot_request")
+anim = &"shot"
+priority = 2
+facing = SubResource("Resource_shot_facing")
+metadata/_custom_type_script = "uid://cy5lq46huhoy4"
+
+[sub_resource type="Resource" id="Resource_shot_action"]
+script = ExtResource("shot_action")
+anim_request = SubResource("Resource_shot_request")
+metadata/_custom_type_script = "uid://cpne6afdjbl4f"
+
 [sub_resource type="Resource" id="Resource_2c4pd"]
 script = ExtResource("2_mpc30")
 id = &"shooting"
-actions = Array[ExtResource("1_5hyqp")]([SubResource("Resource_pq7yd")])
+actions = Array[ExtResource("1_5hyqp")]([SubResource("Resource_pq7yd"), SubResource("Resource_shot_action")])
 transitions = Array[ExtResource("3_wdheu")]([SubResource("Resource_ihn4p")])
 metadata/_custom_type_script = "uid://ch3munoyympvj"
 

@@ -18,6 +18,9 @@
 [ext_resource type="Texture2D" uid="uid://cu6i4f6rtij4f" path="res://core/shoot/sprites/prism.png" id="15_yam46"]
 [ext_resource type="Texture2D" uid="uid://beain82kfpilm" path="res://entities/enemies/ghost/ghost.png" id="17_yam46"]
 [ext_resource type="Texture2D" uid="uid://t7ehvns33ccj" path="res://core/shoot/sprites/convex.png" id="18_omvll"]
+[ext_resource type="Script" uid="uid://c4u3kijhme7gd" path="res://core/controllers/AnimationController.gd" id="19_animation_controller"]
+[ext_resource type="Script" uid="uid://cy5lq46huhoy4" path="res://core/animation/AnimationRequest.gd" id="20_animation_request"]
+[ext_resource type="Script" uid="uid://cpne6afdjbl4f" path="res://core/actions/AnimationAction.gd" id="21_animation_action"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2111m"]
 atlas = ExtResource("17_yam46")
@@ -155,10 +158,27 @@ script = ExtResource("9_weapon_action")
 weapons = Array[ExtResource("10_weapon")]([SubResource("Resource_yam46"), SubResource("Resource_da5ap")])
 metadata/_custom_type_script = "uid://bv11fre7nwmac"
 
+[sub_resource type="Resource" id="Resource_shot_facing"]
+script = ExtResource("11_group")
+group = &"player"
+metadata/_custom_type_script = "uid://gwsx8auabiqr"
+
+[sub_resource type="Resource" id="Resource_shot_request"]
+script = ExtResource("20_animation_request")
+anim = &"shot"
+priority = 2
+facing = SubResource("Resource_shot_facing")
+metadata/_custom_type_script = "uid://cy5lq46huhoy4"
+
+[sub_resource type="Resource" id="Resource_shot_action"]
+script = ExtResource("21_animation_action")
+anim_request = SubResource("Resource_shot_request")
+metadata/_custom_type_script = "uid://cpne6afdjbl4f"
+
 [sub_resource type="Resource" id="Resource_6u44k"]
 script = ExtResource("3_state")
 id = &"shooting"
-actions = Array[ExtResource("5_x1aha")]([SubResource("Resource_um7p6")])
+actions = Array[ExtResource("5_x1aha")]([SubResource("Resource_um7p6"), SubResource("Resource_shot_action")])
 metadata/_custom_type_script = "uid://ch3munoyympvj"
 
 [sub_resource type="Resource" id="Resource_glnp5"]
@@ -166,10 +186,20 @@ script = ExtResource("8_glnp5")
 states = Array[ExtResource("3_state")]([SubResource("Resource_unw8w"), SubResource("Resource_6u44k")])
 metadata/_custom_type_script = "uid://dhrklmobo1t1"
 
+[sub_resource type="Resource" id="Resource_idle_request"]
+script = ExtResource("20_animation_request")
+anim = &"idle"
+metadata/_custom_type_script = "uid://cy5lq46huhoy4"
+
+[sub_resource type="Resource" id="Resource_idle_action"]
+script = ExtResource("21_animation_action")
+anim_request = SubResource("Resource_idle_request")
+metadata/_custom_type_script = "uid://cpne6afdjbl4f"
+
 [sub_resource type="Resource" id="Orbit"]
 script = ExtResource("3_state")
 id = &"orbiting"
-actions = Array[ExtResource("5_x1aha")]([SubResource("Move"), SubResource("Resource_glnp5")])
+actions = Array[ExtResource("5_x1aha")]([SubResource("Move"), SubResource("Resource_glnp5"), SubResource("Resource_idle_action")])
 
 [node name="Orb" type="CharacterBody2D" unique_id=1921863908]
 collision_layer = 0
@@ -185,6 +215,11 @@ shape = SubResource("CircleShape2D_glnp5")
 [node name="MoveController" type="Node" parent="." unique_id=116658613 node_paths=PackedStringArray("body")]
 script = ExtResource("14_controller")
 body = NodePath("..")
+
+[node name="AnimationController" type="Node" parent="." node_paths=PackedStringArray("animated_sprite")]
+script = ExtResource("19_animation_controller")
+animated_sprite = NodePath("../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://c4u3kijhme7gd"
 
 [node name="StateMachine" type="Node" parent="." unique_id=1948558572]
 script = ExtResource("2_sm")
